@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ECE3D0;
+  --card:#FBF7EC;
+  --ink:#211C14;
+  --ink-soft:#6B6250;
+  --ink-faint:#8C8470;
+  --line:#C9BFA0;
+  --line-soft:#DCD3B8;
+  --clay:#B1542E;
+  --teal:#2C6B63;
+  --gold:#B9882A;
+
+  --s-energy:#B9882A;
+  --s-adapt:#5B6B78;
+  --s-enable:#6B4F76;
+  --s-nature:#3F6B45;
+  --s-pollution:#B1542E;
+  --s-agri:#7C7A35;
+  --s-urban:#9C4A3C;
+  --s-water:#2C6B63;
+
+  --radius:3px;
+  --shadow-card: 0 1px 0 rgba(33,28,20,0.06), 0 6px 14px -10px rgba(33,28,20,0.35);
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at top left, rgba(255,255,255,0.35), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Libre Franklin', sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;}
+.wrap{ max-width:1320px; margin:0 auto; padding:0 28px 80px; }
+
+/* ---------- CARTOUCHE HEADER ---------- */
+header.cartouche{ margin:0 0 28px; padding:30px 28px; }
+.frame{
+  border:1.5px solid var(--ink);
+  position:relative;
+  padding:38px clamp(20px,4vw,56px) 30px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0) 30%);
+}
+.frame::before,.frame::after,.frame .corner-tl,.frame .corner-br{
+  content:""; position:absolute; width:14px;height:14px; border:1.5px solid var(--ink);
+}
+.frame::before{ top:-1.5px; left:-1.5px; border-right:none; border-bottom:none; }
+.frame::after{ bottom:-1.5px; right:-1.5px; border-left:none; border-top:none; }
+.frame .corner-tl{ top:-1.5px; right:-1.5px; border-left:none; border-bottom:none; }
+.frame .corner-br{ bottom:-1.5px; left:-1.5px; border-right:none; border-top:none; }
+
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--clay); display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.eyebrow::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+h1{
+  font-family:'Fraunces', serif; font-weight:600; font-style:italic;
+  font-size:clamp(2.1rem, 4.4vw, 3.6rem); line-height:1.02; margin:0 0 16px; letter-spacing:-0.01em;
+}
+h1 em{ color:var(--clay); font-style:italic; }
+
+.lede{ max-width:660px; font-size:clamp(15px,1.6vw,17.5px); color:var(--ink-soft); margin:0 0 14px; }
+.lede.small-note{
+  font-size:13px; color:var(--ink-faint); display:flex; gap:8px; align-items:flex-start; margin-bottom:0;
+  font-family:'IBM Plex Mono', monospace; line-height:1.6;
+}
+.lede.small-note svg{ flex:none; margin-top:3px; width:13px;height:13px; opacity:.7; }
+
+/* ---------- LAYOUT ---------- */
+.layout{ display:grid; grid-template-columns:272px 1fr; gap:30px; align-items:start; margin-top:28px; }
+@media (max-width:880px){ .layout{ grid-template-columns:1fr; } }
+
+/* ---------- LEGEND / FILTER SIDEBAR ---------- */
+.legend{ position:sticky; top:18px; background:var(--card); border:1px solid var(--ink); }
+.legend-head{
+  display:flex; align-items:center; justify-content:space-between; padding:13px 16px;
+  border-bottom:1px solid var(--ink); font-family:'IBM Plex Mono', monospace; font-size:11px;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+.legend-head button{
+  font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  background:none; border:none; color:var(--clay); cursor:pointer; padding:2px 0;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.legend-head button:hover{ color:var(--ink); }
+.legend-body{ padding:16px; }
+.legend-section{ margin-bottom:20px; }
+.legend-section:last-child{ margin-bottom:0; }
+.legend-section h3{
+  font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-faint); margin:0 0 9px;
+}
+.search-box{ position:relative; margin-bottom:4px; }
+.search-box input{
+  width:100%; padding:9px 12px 9px 30px; border:1px solid var(--line); background:var(--bg);
+  font-family:'Libre Franklin', sans-serif; font-size:13.5px; color:var(--ink); border-radius:var(--radius);
+}
+.search-box input:focus{ outline:2px solid var(--clay); outline-offset:1px; }
+.search-box svg{ position:absolute; left:9px; top:50%; transform:translateY(-50%); width:13px; height:13px; opacity:.55; }
+.search-hint{
+  font-size:11.5px; color:var(--ink-faint); margin:7px 2px 0; line-height:1.5;
+}
+.hint-chip{
+  font-family:'IBM Plex Mono', monospace; font-size:11px; background:none; border:none; color:var(--clay);
+  text-decoration:underline; text-underline-offset:2px; cursor:pointer; padding:0; margin-left:4px;
+}
+.hint-chip:hover{ color:var(--ink); }
+
+.swatch-list{ display:flex; flex-direction:column; gap:5px; }
+.swatch{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left; background:none;
+  border:1px solid transparent; padding:6px 8px; cursor:pointer; font-family:'Libre Franklin', sans-serif;
+  font-size:13px; color:var(--ink-soft); border-radius:var(--radius);
+}
+.swatch .dot{ width:11px; height:11px; border-radius:2px; flex:none; border:1px solid rgba(0,0,0,0.15); }
+.swatch .name{ flex:1; }
+.swatch .count{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-faint); }
+.swatch:hover{ background:var(--bg); }
+.swatch.active{ background:var(--ink); color:var(--card); border-color:var(--ink); }
+.swatch.active .count{ color:rgba(251,247,236,0.65); }
+.swatch.active .dot{ border-color:rgba(255,255,255,0.5); }
+
+.chip-list{ display:flex; flex-wrap:wrap; gap:6px; }
+.chip{
+  font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:.02em; padding:6px 10px;
+  border:1px solid var(--line); background:var(--bg); color:var(--ink-soft); cursor:pointer; border-radius:20px;
+}
+.chip:hover{ border-color:var(--ink); color:var(--ink); }
+.chip.active{ background:var(--clay); border-color:var(--clay); color:#fff; }
+.chip.more-chip{ background:transparent; border-style:dashed; color:var(--ink-faint); }
+.chip.more-chip:hover{ color:var(--ink); border-color:var(--ink); }
+
+.toggle-row{ display:flex; align-items:center; gap:9px; font-size:13px; color:var(--ink-soft); cursor:pointer; }
+.toggle-row input{ accent-color:var(--clay); width:14px; height:14px; }
+
+@media (max-width:880px){
+  .legend{ position:static; }
+}
+
+/* ---------- MAIN PANEL ---------- */
+.results-head{
+  display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; padding-bottom:10px;
+  border-bottom:1px solid var(--line); font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+  letter-spacing:.06em; color:var(--ink-faint); text-transform:uppercase;
+}
+.results-head b{ color:var(--ink); font-weight:600; }
+
+/* headline count block */
+.headline{
+  background:var(--card); border:1px solid var(--ink); padding:30px 32px; margin-bottom:20px;
+  display:flex; align-items:center; gap:28px; flex-wrap:wrap;
+}
+.headline .count-stamp{
+  flex:none; width:110px; height:110px; border-radius:50%; border:2px dashed var(--clay);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-5deg);
+  background:rgba(177,84,46,0.04);
+}
+.headline .count-stamp .n{ font-family:'Fraunces', serif; font-weight:700; font-size:2.4rem; color:var(--clay); line-height:1; }
+.headline .count-stamp .lbl{
+  font-family:'IBM Plex Mono', monospace; font-size:8.5px; text-transform:uppercase; letter-spacing:.06em;
+  color:var(--clay); margin-top:2px;
+}
+.headline-text{ flex:1; min-width:240px; }
+.headline-text h2{
+  font-family:'Fraunces', serif; font-weight:600; font-size:1.5rem; margin:0 0 8px; line-height:1.25;
+}
+.headline-text p{ margin:0; color:var(--ink-soft); font-size:14px; max-width:560px; }
+
+/* suppressed state */
+.suppressed{
+  background:var(--card); border:1px solid var(--line); padding:50px 32px; text-align:center; margin-bottom:20px;
+}
+.suppressed .icon{ font-size:1.8rem; margin-bottom:10px; }
+.suppressed h2{ font-family:'Fraunces', serif; font-style:italic; font-weight:600; font-size:1.5rem; margin:0 0 10px; color:var(--ink); }
+.suppressed p{ color:var(--ink-soft); font-size:14px; max-width:480px; margin:0 auto; line-height:1.6; }
+
+.empty-state{
+  background:var(--card); border:1px solid var(--line); padding:60px 20px; text-align:center; color:var(--ink-faint);
+  font-family:'IBM Plex Mono', monospace; font-size:13px; margin-bottom:20px;
+}
+.empty-state .big{ font-family:'Fraunces', serif; font-style:italic; font-size:1.4rem; color:var(--ink-soft); display:block; margin-bottom:8px; }
+
+/* stat card row */
+.stat-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:14px; margin-bottom:20px; }
+.stat-card{ background:var(--card); border:1px solid var(--line); padding:16px 18px; }
+.stat-card .num{ font-family:'Fraunces', serif; font-weight:600; font-size:1.55rem; color:var(--ink); display:block; line-height:1.1; }
+.stat-card .label{
+  font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:.07em; text-transform:uppercase;
+  color:var(--ink-faint); margin-top:4px; display:block;
+}
+
+/* breakdown panels */
+.panel-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:16px; margin-bottom:20px; }
+.panel{ background:var(--card); border:1px solid var(--line); padding:20px 22px; }
+.panel h3{
+  font-family:'IBM Plex Mono', monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--clay); margin:0 0 16px; padding-bottom:8px; border-bottom:1px solid var(--line-soft);
+}
+.bar-row{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.bar-row:last-child{ margin-bottom:0; }
+.bar-row .label{
+  width:170px; flex:none; font-size:12.5px; color:var(--ink-soft); white-space:nowrap; overflow:hidden;
+  text-overflow:ellipsis;
+}
+.bar-track{ flex:1; height:9px; background:var(--line-soft); border-radius:2px; overflow:hidden; }
+.bar-fill{ height:100%; border-radius:2px; transition:width .25s ease; }
+.bar-count{ width:26px; flex:none; text-align:right; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); }
+
+.split-bar{ display:flex; height:30px; border-radius:3px; overflow:hidden; margin-bottom:10px; }
+.split-bar span{ display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:#fff; transition:width .25s ease; }
+.split-legend{ display:flex; gap:18px; font-size:12px; color:var(--ink-soft); flex-wrap:wrap; }
+.split-legend .lg{ display:flex; align-items:center; gap:6px; }
+.split-legend .sw{ width:10px;height:10px;border-radius:2px; }
+
+.tag-cloud{ display:flex; flex-wrap:wrap; gap:6px; }
+.geo-tag{
+  font-family:'IBM Plex Mono', monospace; font-size:11px; padding:5px 10px; border:1px solid var(--line);
+  background:var(--bg); color:var(--ink-soft); border-radius:20px;
+}
+
+/* CTA */
+.cta{
+  background:var(--ink); color:var(--card); padding:30px 32px; display:flex; align-items:center;
+  justify-content:space-between; gap:24px; flex-wrap:wrap;
+}
+.cta h3{ font-family:'Fraunces', serif; font-weight:600; font-style:italic; font-size:1.3rem; margin:0 0 6px; }
+.cta p{ margin:0; color:rgba(251,247,236,0.7); font-size:13.5px; max-width:440px; }
+.cta a.btn{
+  flex:none; background:var(--clay); color:#fff; padding:12px 22px; font-family:'IBM Plex Mono', monospace;
+  font-size:12px; text-transform:uppercase; letter-spacing:.08em; text-decoration:none; border-radius:2px;
+}
+.cta a.btn:hover{ background:#9a4626; }
+
+footer.site-foot{
+  margin-top:50px; padding-top:18px; border-top:1px solid var(--line); font-family:'IBM Plex Mono', monospace;
+  font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint);
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+}
+
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--bg); }
+::-webkit-scrollbar-thumb{ background:var(--line); border:2px solid var(--bg); border-radius:6px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="cartouche">
+    <div class="frame">
+      <span class="corner-tl"></span><span class="corner-br"></span>
+      <div class="eyebrow">Field Index &middot; Climate &amp; Nature Portfolio</div>
+      <h1>Portfolio <em>Compass</em></h1>
+      <p class="lede">Explore the shape of our active project portfolio by sector, geography, and funding need. Use the filters to see how many opportunities match your priorities &mdash; full project profiles are shared directly with qualified funders.</p>
+      <p class="lede small-note">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.2"/><line x1="8" y1="7" x2="8" y2="11.2"/><circle cx="8" cy="4.9" r="0.6" fill="currentColor" stroke="none"/></svg>
+        <span>To protect the confidentiality of individual projects, this view shows aggregate figures and general themes only &mdash; no project names or descriptions.</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="legend" id="legendPanel">
+      <div class="legend-head">
+        <span>Legend</span>
+        <button id="resetFilters" type="button">Reset</button>
+      </div>
+      <div class="legend-body">
+
+        <div class="legend-section">
+          <h3>Search</h3>
+          <div class="search-box">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="7" r="5.2"/><line x1="11" y1="11" x2="15" y2="15"/></svg>
+            <input type="text" id="searchInput" placeholder="e.g. Kenya, mangroves, indigenous&hellip;" autocomplete="off">
+          </div>
+          <p class="search-hint">Matches countries, sectors, funding details, and project themes &mdash; project names and descriptions themselves are never shown. Try: <button type="button" class="hint-chip" data-term="Kenya">Kenya</button><button type="button" class="hint-chip" data-term="mangroves">mangroves</button><button type="button" class="hint-chip" data-term="indigenous">indigenous</button></p>
+        </div>
+
+        <div class="legend-section">
+          <h3>Themes</h3>
+          <div class="chip-list" id="topicList"></div>
+        </div>
+
+        <div class="legend-section">
+          <h3>Sector</h3>
+          <div class="swatch-list" id="sectorList"></div>
+        </div>
+
+        <div class="legend-section">
+          <h3>Geography</h3>
+          <div class="chip-list" id="geoList"></div>
+        </div>
+
+        <div class="legend-section">
+          <h3>Capital Ask</h3>
+          <div class="chip-list" id="bucketList"></div>
+        </div>
+
+        <div class="legend-section">
+          <h3>Instrument</h3>
+          <div class="chip-list" id="instrumentList"></div>
+        </div>
+
+        <div class="legend-section">
+          <label class="toggle-row">
+            <input type="checkbox" id="localOnly">
+            Local-led organizations only
+          </label>
+        </div>
+
+      </div>
+    </aside>
+
+    <main>
+      <div class="results-head">
+        <span>Filtered against <b id="totalCount">94</b> total projects in the portfolio</span>
+        <span id="activeFilterSummary"></span>
+      </div>
+      <div id="resultsArea"></div>
+    </main>
+
+  </div>
+
+  <footer class="site-foot">
+    <span>Portfolio Compass &middot; aggregate view for public sharing</span>
+    <span>Figures update live as filters change</span>
+  </footer>
+
+</div>
+
+<script>
+const DATA = [{"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Bilateral", "countries": ["Mexico"], "funding_min": 200000000.0, "funding_max": 200000000.0, "timeline_months": 60.0, "annual_funding_need": null, "funding_instrument": "Unclear / Not Specified", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "Unspecified", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Women's Empowerment", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Protected Areas", "Partnerships & Collaboration", "Social Inclusion"]}, {"umbrella_sectors": ["Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance", "Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["Kenya", "Rwanda", "Ethiopia"], "funding_min": 500000.0, "funding_max": 15000000.0, "timeline_months": 48.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Policy & Governance", "Circular Economy & Waste", "Private Sector & Markets", "Infrastructure", "Methane & Emissions", "Investment Readiness & Blended Finance", "Food Security", "Green Jobs & Employment", "Knowledge, Research & Evidence", "Scaling & Replication", "Innovation & Technology", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Water Security"], "geography_type": "Bilateral", "countries": ["Vietnam"], "funding_min": 300000.0, "funding_max": 300000.0, "timeline_months": 36.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Water & Watershed", "Policy & Governance", "Ecosystem Services", "Scaling & Replication", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Ghana"], "funding_min": 25000.0, "funding_max": 45000.0, "timeline_months": 12.0, "annual_funding_need": 25000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "≤ $100k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Women's Empowerment", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Land Tenure & Rights", "Methane & Emissions", "Ecosystem Services", "Food Security", "Data & Decision Support", "Rural Development", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication", "Poverty Reduction"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Brazil"], "funding_min": 8500000.0, "funding_max": 8500000.0, "timeline_months": 60.0, "annual_funding_need": 1700000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Ecosystem Services", "Food Security", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Brazil"], "funding_min": 4000000.0, "funding_max": 6000000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Research / Data / Science", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Smallholder & Agriculture", "Policy & Governance", "Community-Based Conservation", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate-Smart Agriculture", "Private Sector & Markets", "Investment Readiness & Blended Finance", "Data & Decision Support", "Partnerships & Collaboration", "Social Inclusion", "Innovation & Technology"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Brazil", "Colombia", "Peru"], "funding_min": 8000000.0, "funding_max": 9000000.0, "timeline_months": 36.0, "annual_funding_need": 3000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Research / Data / Science", "Project Development / Bankability Preparation", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Women's Empowerment", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "Data & Decision Support", "Rural Development", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Enabling Systems, Finance & Governance", "Nature, Biodiversity, and Conservation Crime"], "geography_type": "Regional (more than one country)", "countries": ["Kenya", "Uganda", "Ethiopia"], "funding_min": 230000.0, "funding_max": 280000.0, "timeline_months": 12.0, "annual_funding_need": 230000.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Research / Data / Science"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Peacebuilding", "Investment Readiness & Blended Finance", "Displacement & Migration", "Philanthropic & Blended Capital", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Bilateral", "countries": ["Vietnam"], "funding_min": 100000.0, "funding_max": 100000.0, "timeline_months": 12.0, "annual_funding_need": 100000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "≤ $100k", "local_org": "Yes", "topics": ["Biodiversity & Wildlife", "Deforestation & Land Use", "Capacity Building & Training", "Protected Areas", "Infrastructure", "Data & Decision Support", "Philanthropic & Blended Capital"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience"], "geography_type": "Regional (more than one country)", "countries": ["Djibouti", "Ethiopia", "Eritrea", "Kenya", "Somalia", "Sudan", "South Sudan", "Uganda"], "funding_min": 1500000.0, "funding_max": 4500000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Research / Data / Science", "Direct Project Implementation"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Energy Access & Decarbonization", "Investment Readiness & Blended Finance", "Food Security", "Data & Decision Support", "Social Inclusion", "Innovation & Technology"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Global"], "funding_min": 2000000.0, "funding_max": 10000000.0, "timeline_months": 36.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Women's Empowerment", "Carbon & Climate Finance", "Policy & Governance", "Capacity Building & Training", "Climate Adaptation & Resilience", "Urban Resilience", "Infrastructure", "Methane & Emissions", "Investment Readiness & Blended Finance", "Knowledge, Research & Evidence", "Social Inclusion", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Pollution, Waste & Circular Economy", "Enabling Systems, Finance & Governance", "Sustainable Agriculture & Food Systems"], "geography_type": "Regional (more than one country)", "countries": ["Antigua and Barbuda", "Barbados", "Dominica", "Dominican Republic", "Grenada", "Guyana", "Haiti", "Jamaica", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Suriname", "Trinidad and Tobago", "Saint Lucia"], "funding_min": 50000.0, "funding_max": 5000000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Youth Engagement", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Protected Areas", "Circular Economy & Waste", "Marine & Coastal", "Private Sector & Markets", "SME & Enterprise Support", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Democratic Republic of Congo", "Republic of Congo", "Gabon", "Cameroon", "Central Africa Republic", "Equatorial Guinea"], "funding_min": 8000000.0, "funding_max": 12000000.0, "timeline_months": 36.0, "annual_funding_need": 3000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Women's Empowerment", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Infrastructure", "Methane & Emissions", "Investment Readiness & Blended Finance", "Data & Decision Support", "Philanthropic & Blended Capital", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Water Security", "Climate Adaptation & Resilience"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 10000000.0, "funding_max": 15000000.0, "timeline_months": 60.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Organizational Capacity Building"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Water & Watershed", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Protected Areas", "Climate Adaptation & Resilience", "Private Sector & Markets", "Methane & Emissions", "Peacebuilding", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Global"], "funding_min": 100000.0, "funding_max": 750000.0, "timeline_months": 36.0, "annual_funding_need": 250000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Policy & Governance", "Climate Adaptation & Resilience", "Urban Resilience", "Data & Decision Support", "Extreme Heat & Cooling", "Scaling & Replication", "Poverty Reduction"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["Indonesia", "Mexico", "Brazil", "Rwanda", "South Africa", "Uganda", "Kenya", "India", "Colombia"], "funding_min": 300000.0, "funding_max": 2000000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Carbon & Climate Finance", "Policy & Governance", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Circular Economy & Waste", "Urban Resilience", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Data & Decision Support", "Transport & Mobility", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Global", "countries": ["Global"], "funding_min": 100000.0, "funding_max": 5000000.0, "timeline_months": 12.0, "annual_funding_need": 100000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "≤ $100k", "local_org": "No", "topics": ["Women's Empowerment", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Circular Economy & Waste", "Urban Resilience", "Marine & Coastal", "Infrastructure", "Methane & Emissions", "Investment Readiness & Blended Finance", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["India"], "funding_min": 5000000.0, "funding_max": 5500000.0, "timeline_months": 36.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Circular Economy & Waste", "Energy Access & Decarbonization", "Health & Nutrition", "Methane & Emissions", "Data & Decision Support", "Transport & Mobility", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization"], "geography_type": "Global, Regional (more than one country)", "countries": ["Global"], "funding_min": 300000.0, "funding_max": 400000.0, "timeline_months": 60.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Climate Adaptation & Resilience", "Methane & Emissions", "Data & Decision Support", "Transport & Mobility", "Philanthropic & Blended Capital"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Colombia"], "funding_min": 100000.0, "funding_max": 550000.0, "timeline_months": 18.0, "annual_funding_need": 250000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Smallholder & Agriculture", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Protected Areas", "Climate Adaptation & Resilience", "Land Tenure & Rights", "Peacebuilding", "Data & Decision Support", "Rural Development", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 100000.0, "funding_max": 100000.0, "timeline_months": 24.0, "annual_funding_need": 50000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Research / Data / Science", "Organizational Capacity Building"], "capital_ask_bucket": "≤ $100k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Youth Engagement", "Community-Based Conservation", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Marine & Coastal", "Knowledge, Research & Evidence", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 5000000.0, "funding_max": 5000000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Youth Engagement", "Carbon & Climate Finance", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Urban Resilience", "Infrastructure", "Investment Readiness & Blended Finance", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Peru"], "funding_min": 4000000.0, "funding_max": 4000000.0, "timeline_months": 24.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Organizational Capacity Building", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Indigenous-Led", "Women's Empowerment", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Global", "countries": ["Burma", "Colombia", "Democratic Republic of Congo", "Gabon", "Guatemala", "Honduras", "Indonesia", "Laos PDR", "Nigeria", "Peru", "Republic of Congo", "West Africa Regional"], "funding_min": 20000000.0, "funding_max": 30000000.0, "timeline_months": 60.0, "annual_funding_need": 4000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Policy & Governance", "Community-Based Conservation", "Capacity Building & Training", "Private Sector & Markets", "Anti-Poaching & Conservation Crime", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Bilateral", "countries": ["Kenya"], "funding_min": 150000.0, "funding_max": 275000.0, "timeline_months": 24.0, "annual_funding_need": 150000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support", "Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Women's Empowerment", "Youth Engagement", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Protected Areas", "Circular Economy & Waste", "Marine & Coastal", "Infrastructure", "SME & Enterprise Support", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Zambia"], "funding_min": 10000000.0, "funding_max": 60000000.0, "timeline_months": 60.0, "annual_funding_need": 10000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$5M–$10M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Smallholder & Agriculture", "Water & Watershed", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Protected Areas", "Climate Adaptation & Resilience", "Marine & Coastal", "Private Sector & Markets", "Health & Nutrition", "Anti-Poaching & Conservation Crime", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Philanthropic & Blended Capital", "Partnerships & Collaboration", "Poverty Reduction"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 1500000.0, "funding_max": 2000000.0, "timeline_months": 36.0, "annual_funding_need": 650000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Direct Project Implementation", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Health & Nutrition", "Philanthropic & Blended Capital", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Water Security", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Angola"], "funding_min": 500000.0, "funding_max": 1000000.0, "timeline_months": 36.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Women's Empowerment", "Smallholder & Agriculture", "Water & Watershed", "Renewable Energy", "Carbon & Climate Finance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Marine & Coastal", "Investment Readiness & Blended Finance", "Partnerships & Collaboration", "Poverty Reduction"]}, {"umbrella_sectors": ["Sustainable Agriculture & Food Systems"], "geography_type": "Regional (more than one country)", "countries": ["Ecuador", "Honduras", "El Salvador", "Peru"], "funding_min": 7000000.0, "funding_max": 7000000.0, "timeline_months": 60.0, "annual_funding_need": 1400000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Smallholder & Agriculture", "Policy & Governance", "Capacity Building & Training", "Climate Adaptation & Resilience", "Climate-Smart Agriculture", "Infrastructure", "Displacement & Migration", "Rural Development", "Philanthropic & Blended Capital", "Knowledge, Research & Evidence"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Ethiopia", "Morocco", "Algeria", "Egypt", "Ghana", "Kenya", "South Africa"], "funding_min": 1000000.0, "funding_max": 5000000.0, "timeline_months": 36.0, "annual_funding_need": 350000.0, "funding_instrument": "Blended Finance / Project De-Risking Capital", "use_of_funds": ["Project Development / Bankability Preparation", "Direct Project Implementation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Circular Economy & Waste", "Marine & Coastal", "Energy Access & Decarbonization", "Private Sector & Markets", "Investment Readiness & Blended Finance", "Philanthropic & Blended Capital", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Brazil", "China", "India", "Indonesia", "Mexico", "Africa"], "funding_min": 2500000.0, "funding_max": 10000000.0, "timeline_months": 60.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Circular Economy & Waste", "Urban Resilience", "Energy Access & Decarbonization", "Methane & Emissions", "Investment Readiness & Blended Finance", "Transport & Mobility", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Water Security"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 175000.0, "funding_max": 210000.0, "timeline_months": 24.0, "annual_funding_need": 100000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "≤ $100k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Youth Engagement", "Water & Watershed", "Renewable Energy", "Livelihoods & Economic Empowerment", "Private Sector & Markets", "Disaster Risk Reduction", "Anti-Poaching & Conservation Crime", "Peacebuilding", "Investment Readiness & Blended Finance", "Displacement & Migration"]}, {"umbrella_sectors": ["Enabling Systems, Finance & Governance"], "geography_type": "Global, Regional (more than one country)", "countries": ["Kenya", "Uganda", "Ethiopia"], "funding_min": 200000.0, "funding_max": 500000.0, "timeline_months": 12.0, "annual_funding_need": 200000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Research / Data / Science"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Women's Empowerment", "Smallholder & Agriculture", "Renewable Energy", "Carbon & Climate Finance", "Capacity Building & Training", "Climate Adaptation & Resilience", "Methane & Emissions", "Investment Readiness & Blended Finance", "Data & Decision Support", "Philanthropic & Blended Capital", "Social Inclusion"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Philippines"], "funding_min": 224542.0, "funding_max": 224542.0, "timeline_months": 12.0, "annual_funding_need": 225000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Equipment / Capital Assets", "Direct Project Implementation", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Indigenous-Led", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "Disaster Risk Reduction", "SME & Enterprise Support", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Water Security", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Kenya"], "funding_min": 1500000.0, "funding_max": 1500000.0, "timeline_months": 36.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Organizational Capacity Building", "Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Biodiversity & Wildlife", "Water & Watershed", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Land Tenure & Rights", "Private Sector & Markets", "Peacebuilding", "SME & Enterprise Support", "Partnerships & Collaboration", "Scaling & Replication", "Poverty Reduction"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Colombia", "Peru"], "funding_min": 32220783.0, "funding_max": 72788808.0, "timeline_months": 60.0, "annual_funding_need": null, "funding_instrument": "Blended Finance / Project De-Risking Capital", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Project Development / Bankability Preparation"], "capital_ask_bucket": "Unspecified", "local_org": "No", "topics": ["Indigenous-Led", "Renewable Energy", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Energy Access & Decarbonization", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Rural Development", "Partnerships & Collaboration", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Water Security", "Urban Systems & Resilient Cities"], "geography_type": "Regional (more than one country)", "countries": ["Kenya", "Southern Africa"], "funding_min": 50000.0, "funding_max": 2000000.0, "timeline_months": 36.0, "annual_funding_need": 550000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Carbon & Climate Finance", "Marine & Coastal", "Investment Readiness & Blended Finance", "Data & Decision Support", "Philanthropic & Blended Capital", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Innovation & Technology", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Sustainable Agriculture & Food Systems", "Nature, Biodiversity, and Conservation Crime"], "geography_type": "Regional (more than one country)", "countries": ["Ghana", "Indonesia", "Cote D'Ivoire"], "funding_min": 1000000.0, "funding_max": 1000000.0, "timeline_months": 24.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Women's Empowerment", "Smallholder & Agriculture", "Policy & Governance", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "SME & Enterprise Support", "Knowledge, Research & Evidence", "Social Inclusion", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization"], "geography_type": "Global, Regional (more than one country)", "countries": ["India", "Maldives", "Sri Lanka"], "funding_min": 3000000.0, "funding_max": 8000000.0, "timeline_months": 36.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation", "Organizational Capacity Building"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Carbon & Climate Finance", "Policy & Governance", "Capacity Building & Training", "Urban Resilience", "Methane & Emissions", "Investment Readiness & Blended Finance", "Extreme Heat & Cooling", "Buildings & Green Construction", "Innovation & Technology", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Bilateral", "countries": ["Zambia"], "funding_min": 12000000.0, "funding_max": 12000000.0, "timeline_months": 12.0, "annual_funding_need": 3000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Smallholder & Agriculture", "Water & Watershed", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Health & Nutrition", "Investment Readiness & Blended Finance", "Food Security", "SME & Enterprise Support", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Peru"], "funding_min": 3400000.0, "funding_max": 3400000.0, "timeline_months": 36.0, "annual_funding_need": 1130000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Project Development / Bankability Preparation", "Research / Data / Science", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "Health & Nutrition", "Investment Readiness & Blended Finance"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Clean Energy & Decarbonization", "Water Security", "Enabling Systems, Finance & Governance", "Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["Thailand", "Cambodia", "Laos PDR", "Burma"], "funding_min": 3000000.0, "funding_max": 3000000.0, "timeline_months": 36.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Research / Data / Science", "Direct Project Implementation"], "capital_ask_bucket": "$500k–$1M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Youth Engagement", "Water & Watershed", "Policy & Governance", "Community-Based Conservation", "Capacity Building & Training", "Climate Adaptation & Resilience", "Data & Decision Support", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization"], "geography_type": "Bilateral", "countries": ["Mexico"], "funding_min": 500000.0, "funding_max": 2500000.0, "timeline_months": 60.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation", "Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Renewable Energy", "Policy & Governance", "Capacity Building & Training", "Urban Resilience", "Energy Access & Decarbonization", "Methane & Emissions", "Data & Decision Support", "Extreme Heat & Cooling", "Buildings & Green Construction", "Partnerships & Collaboration", "Scaling & Replication", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Madagascar", "Mozambique", "Comoros"], "funding_min": 5000000.0, "funding_max": 5000000.0, "timeline_months": 12.0, "annual_funding_need": 5000000.0, "funding_instrument": "Blended Finance / Project De-Risking Capital", "use_of_funds": ["Technical Assistance / Advisory Support", "Project Development / Bankability Preparation", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Smallholder & Agriculture", "Renewable Energy", "Carbon & Climate Finance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Energy Access & Decarbonization", "Methane & Emissions", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Poverty Reduction"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Madagascar"], "funding_min": 1000000.0, "funding_max": 5000000.0, "timeline_months": 48.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Biodiversity & Wildlife", "Policy & Governance", "Community-Based Conservation", "Capacity Building & Training", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Water Security", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Peru"], "funding_min": 10000000.0, "funding_max": 15000000.0, "timeline_months": 48.0, "annual_funding_need": 2500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Monitoring, Evaluation, and Learning (MEL)", "Organizational Capacity Building"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Indigenous-Led", "Women's Empowerment", "Water & Watershed", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Urban Resilience", "Private Sector & Markets", "Infrastructure", "Investment Readiness & Blended Finance", "Rural Development", "Philanthropic & Blended Capital", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 1200000.0, "funding_max": 1200000.0, "timeline_months": 48.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Renewable Energy", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Investment Readiness & Blended Finance", "Ecosystem Services", "SME & Enterprise Support", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Brazil"], "funding_min": 3000000.0, "funding_max": 3800000.0, "timeline_months": 24.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation", "Organizational Capacity Building"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Indigenous-Led", "Smallholder & Agriculture", "Policy & Governance", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Private Sector & Markets", "Investment Readiness & Blended Finance", "Food Security", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Global"], "funding_min": 1000000.0, "funding_max": 50000000.0, "timeline_months": 60.0, "annual_funding_need": 1000000.0, "funding_instrument": "Blended Finance / Project De-Risking Capital", "use_of_funds": ["Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$500k–$1M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Marine & Coastal", "Health & Nutrition", "Investment Readiness & Blended Finance", "Philanthropic & Blended Capital", "Innovation & Technology"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Regional (more than one country)", "countries": ["Vanuatu", "Papua New Guinea", "Solomon Islands", "Palau", "Republic of the Marshall Islands", "Federated States of Micronesia"], "funding_min": 8100000.0, "funding_max": 8100000.0, "timeline_months": 36.0, "annual_funding_need": 2700000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Research / Data / Science", "Direct Project Implementation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Marine & Coastal", "Food Security", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Peru", "Ecuador"], "funding_min": 1600000.0, "funding_max": 1600000.0, "timeline_months": 12.0, "annual_funding_need": 1600000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Organizational Capacity Building", "Direct Project Implementation", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Policy & Governance", "Climate Adaptation & Resilience", "Marine & Coastal", "Infrastructure", "Food Security", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Clean Energy & Decarbonization", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["South Africa"], "funding_min": 250000.0, "funding_max": 500000.0, "timeline_months": 18.0, "annual_funding_need": 250000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation", "Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Women's Empowerment", "Youth Engagement", "Renewable Energy", "Community-Based Conservation", "Partnerships & Collaboration", "Social Inclusion"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Bilateral", "countries": ["South Africa"], "funding_min": 625000.0, "funding_max": 625000.0, "timeline_months": 9.0, "annual_funding_need": 625000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Project Development / Bankability Preparation", "Equipment / Capital Assets", "Research / Data / Science", "Organizational Capacity Building"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Women's Empowerment", "Youth Engagement", "Renewable Energy", "Policy & Governance", "Capacity Building & Training", "Private Sector & Markets", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Transport & Mobility", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Bangladesh"], "funding_min": 10000000.0, "funding_max": 12000000.0, "timeline_months": 48.0, "annual_funding_need": 2500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Organizational Capacity Building", "Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Policy & Governance", "Community-Based Conservation", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Protected Areas", "Anti-Poaching & Conservation Crime", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy"], "geography_type": "Bilateral", "countries": ["Ecuador"], "funding_min": 5500000.0, "funding_max": 7000000.0, "timeline_months": 60.0, "annual_funding_need": 1750000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Equipment / Capital Assets"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Youth Engagement", "Livelihoods & Economic Empowerment", "Circular Economy & Waste", "Marine & Coastal", "Private Sector & Markets", "Infrastructure", "Investment Readiness & Blended Finance", "Partnerships & Collaboration", "Social Inclusion"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Mexico"], "funding_min": 1000000.0, "funding_max": 5000000.0, "timeline_months": 60.0, "annual_funding_need": 1000000.0, "funding_instrument": "Equity Investment", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Smallholder & Agriculture", "Policy & Governance", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Energy Access & Decarbonization", "Private Sector & Markets", "Investment Readiness & Blended Finance", "Food Security", "SME & Enterprise Support", "Rural Development"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Urban Systems & Resilient Cities"], "geography_type": "Regional (more than one country)", "countries": ["India"], "funding_min": 500000.0, "funding_max": 500000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Blended Finance / Project De-Risking Capital", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Capacity Building & Training", "Investment Readiness & Blended Finance", "Partnerships & Collaboration", "Scaling & Replication", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Mozambique"], "funding_min": 22000000.0, "funding_max": 27000000.0, "timeline_months": 60.0, "annual_funding_need": 4500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Monitoring, Evaluation, and Learning (MEL)", "Research / Data / Science", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Women's Empowerment", "Smallholder & Agriculture", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Protected Areas", "Climate Adaptation & Resilience", "Climate-Smart Agriculture", "Private Sector & Markets", "Infrastructure", "Health & Nutrition", "Disaster Risk Reduction", "Food Security", "Partnerships & Collaboration", "Poverty Reduction"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Water Security"], "geography_type": "Bilateral", "countries": ["Philippines"], "funding_min": 500000.0, "funding_max": 750000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Equipment / Capital Assets", "Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Smallholder & Agriculture", "Water & Watershed", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Disaster Risk Reduction", "Anti-Poaching & Conservation Crime", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Cote D'Ivoire", "Ghana"], "funding_min": 4000000.0, "funding_max": 6000000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Land Tenure & Rights", "Climate-Smart Agriculture", "Infrastructure", "Investment Readiness & Blended Finance", "Rural Development", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Madagascar"], "funding_min": 200000.0, "funding_max": 13000000.0, "timeline_months": 36.0, "annual_funding_need": 1600000.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Organizational Capacity Building", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Protected Areas", "Climate Adaptation & Resilience", "Marine & Coastal", "Private Sector & Markets", "Data & Decision Support", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Water Security"], "geography_type": "Regional (more than one country)", "countries": ["Ghana", "Kenya", "India"], "funding_min": 2500000.0, "funding_max": 2500000.0, "timeline_months": 36.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Water & Watershed", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Health & Nutrition", "Investment Readiness & Blended Finance", "Rural Development", "Knowledge, Research & Evidence", "Scaling & Replication"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["Brazil", "China", "India", "Indonesia", "Mexico", "Africa"], "funding_min": 1500000.0, "funding_max": 10500000.0, "timeline_months": 60.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Policy & Governance", "Livelihoods & Economic Empowerment", "Circular Economy & Waste", "Urban Resilience", "Infrastructure", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Transport & Mobility", "Philanthropic & Blended Capital", "Scaling & Replication"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Ecuador", "Guatemala", "Colombia", "Jamaica", "Egypt", "El Salvador", "Kenya", "Uganda", "Nepal", "Namibia", "Philippines", "Senegal", "Serbia", "Cote D'Ivoire"], "funding_min": 500000.0, "funding_max": 5000000.0, "timeline_months": 24.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Renewable Energy", "Policy & Governance", "Capacity Building & Training", "Energy Access & Decarbonization", "Methane & Emissions", "Investment Readiness & Blended Finance", "Scaling & Replication"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Regional (more than one country)", "countries": ["Brazil", "China", "India", "Indonesia", "Mexico", "Africa"], "funding_min": 2500000.0, "funding_max": 10000000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Urban Resilience", "Infrastructure", "Methane & Emissions", "Transport & Mobility", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Regional (more than one country)", "countries": ["Djibouti", "Eritrea", "Ethiopia", "Kenya", "Somalia", "South Sudan", "Sudan", "Uganda", "Burundi", "Rwanda", "Tanzania"], "funding_min": 1500000.0, "funding_max": 4500000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Smallholder & Agriculture", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Investment Readiness & Blended Finance", "Food Security", "Data & Decision Support", "Partnerships & Collaboration", "Scaling & Replication", "Innovation & Technology", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization"], "geography_type": "Regional (more than one country)", "countries": ["Bhutan", "India", "Nepal", "Maldives", "Sri Lanka"], "funding_min": 4000000.0, "funding_max": 5000000.0, "timeline_months": 36.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Policy & Governance", "Capacity Building & Training", "Urban Resilience", "Energy Access & Decarbonization", "Infrastructure", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Transport & Mobility", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": [], "geography_type": "Global, Regional (more than one country)", "countries": ["Bangladesh", "Vietnam", "Cambodia", "Cote D'Ivoire", "Sierra Leone", "Liberia", "Uganda"], "funding_min": 3000000.0, "funding_max": 5000000.0, "timeline_months": 18.0, "annual_funding_need": 2000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Direct Project Implementation", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Biodiversity & Wildlife", "Community-Based Conservation", "Climate Adaptation & Resilience", "Infrastructure", "Health & Nutrition", "Investment Readiness & Blended Finance", "Data & Decision Support", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience"], "geography_type": "Regional (more than one country)", "countries": ["Burundi", "Djibouti", "Ethiopia", "Eritrea", "Kenya", "Rwanda", "Somalia", "Sudan", "South Sudan", "Uganda", "Tanzania"], "funding_min": 2500000.0, "funding_max": 3500000.0, "timeline_months": 36.0, "annual_funding_need": 800000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Smallholder & Agriculture", "Water & Watershed", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Infrastructure", "Disaster Risk Reduction", "Food Security", "Data & Decision Support", "Extreme Heat & Cooling", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Indonesia"], "funding_min": 750000.0, "funding_max": 4250000.0, "timeline_months": 60.0, "annual_funding_need": 850000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Project Development / Bankability Preparation", "Organizational Capacity Building"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Smallholder & Agriculture", "Carbon & Climate Finance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "Health & Nutrition", "Anti-Poaching & Conservation Crime", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Data & Decision Support", "Partnerships & Collaboration", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Water Security", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Kenya", "Uganda"], "funding_min": 5000000.0, "funding_max": 5000000.0, "timeline_months": 60.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Core / Organizational Support", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Women's Empowerment", "Youth Engagement", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Marine & Coastal", "Peacebuilding", "Investment Readiness & Blended Finance", "Partnerships & Collaboration", "Social Inclusion"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Brazil"], "funding_min": 50000.0, "funding_max": 1000000.0, "timeline_months": 36.0, "annual_funding_need": 250000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Equipment / Capital Assets"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Marine & Coastal", "Private Sector & Markets", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Guatemala", "Belize", "Mexico"], "funding_min": 2500000.0, "funding_max": 12500000.0, "timeline_months": 60.0, "annual_funding_need": 2500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Research / Data / Science"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Smallholder & Agriculture", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Protected Areas", "Climate Adaptation & Resilience", "Private Sector & Markets", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy"], "geography_type": "Regional (more than one country)", "countries": ["Philippines", "Indonesia"], "funding_min": 150000.0, "funding_max": 150000.0, "timeline_months": 12.0, "annual_funding_need": 150000.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Women's Empowerment", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Monitoring, Evaluation & Learning", "Circular Economy & Waste", "SME & Enterprise Support", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Social Inclusion", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Colombia"], "funding_min": 1200000.0, "funding_max": 1200000.0, "timeline_months": 36.0, "annual_funding_need": 400000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Peru"], "funding_min": 45666756.0, "funding_max": 47366756.0, "timeline_months": 240.0, "annual_funding_need": 2250000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Equipment / Capital Assets", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Private Sector & Markets", "SME & Enterprise Support", "Partnerships & Collaboration", "Social Inclusion", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Kenya"], "funding_min": 912524.0, "funding_max": 912524.0, "timeline_months": 36.0, "annual_funding_need": 304175.0, "funding_instrument": "Grant – Organizational Support for New or Growing Local NGO", "use_of_funds": ["Organizational Capacity Building", "Direct Project Implementation", "Equipment / Capital Assets", "Monitoring, Evaluation, and Learning (MEL)", "Technical Assistance / Advisory Support"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Women's Empowerment", "Youth Engagement", "Water & Watershed", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Infrastructure", "Anti-Poaching & Conservation Crime", "Peacebuilding", "SME & Enterprise Support", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Urban Systems & Resilient Cities"], "geography_type": "Bilateral", "countries": ["Kenya"], "funding_min": 2500000.0, "funding_max": 3500000.0, "timeline_months": 60.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Research / Data / Science", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Women's Empowerment", "Capacity Building & Training", "Urban Resilience", "Infrastructure", "Investment Readiness & Blended Finance", "Data & Decision Support", "Transport & Mobility", "Philanthropic & Blended Capital", "Social Inclusion"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Bilateral", "countries": ["Mexico"], "funding_min": 1800000.0, "funding_max": 1800000.0, "timeline_months": 48.0, "annual_funding_need": 450000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Women's Empowerment", "Carbon & Climate Finance", "Policy & Governance", "Capacity Building & Training", "Circular Economy & Waste", "Urban Resilience", "Energy Access & Decarbonization", "Infrastructure", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Data & Decision Support", "Transport & Mobility", "Philanthropic & Blended Capital", "Social Inclusion", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Urban Systems & Resilient Cities"], "geography_type": "Bilateral", "countries": ["Tanzania"], "funding_min": 1500000.0, "funding_max": 2500000.0, "timeline_months": 60.0, "annual_funding_need": 300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Technical Assistance / Advisory Support", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Women's Empowerment", "Policy & Governance", "Urban Resilience", "Health & Nutrition", "Data & Decision Support", "Green Jobs & Employment", "Transport & Mobility", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Ecuador"], "funding_min": 1000000.0, "funding_max": 1300000.0, "timeline_months": 36.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Project Development / Bankability Preparation"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Private Sector & Markets", "Methane & Emissions", "Investment Readiness & Blended Finance", "Ecosystem Services", "Rural Development", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Peru"], "funding_min": 500000.0, "funding_max": 750000.0, "timeline_months": 12.0, "annual_funding_need": 500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Monitoring, Evaluation, and Learning (MEL)", "Technical Assistance / Advisory Support", "Organizational Capacity Building"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Indigenous-Led", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "SME & Enterprise Support", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Costa Rica", "Panama", "Nicaragua", "Guatemala", "Honduras", "Mexico"], "funding_min": 100000000.0, "funding_max": 100000000.0, "timeline_months": 60.0, "annual_funding_need": 20000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)", "Project Development / Bankability Preparation"], "capital_ask_bucket": "> $10M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Women's Empowerment", "Youth Engagement", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Land Tenure & Rights", "SME & Enterprise Support", "Philanthropic & Blended Capital", "Social Inclusion"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Brazil", "Ecuador", "Colombia", "Peru"], "funding_min": 4400000.0, "funding_max": 6100000.0, "timeline_months": 20.0, "annual_funding_need": 1500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Organizational Capacity Building"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Indigenous-Led", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Marine & Coastal", "Private Sector & Markets", "Anti-Poaching & Conservation Crime", "SME & Enterprise Support", "Partnerships & Collaboration", "Scaling & Replication", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Clean Energy & Decarbonization", "Pollution, Waste & Circular Economy", "Water Security", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Regional (more than one country)", "countries": ["Africa", "Asia"], "funding_min": 2500000.0, "funding_max": 2500000.0, "timeline_months": 60.0, "annual_funding_need": 2500000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Policy & Governance", "Livelihoods & Economic Empowerment", "Circular Economy & Waste", "Climate Adaptation & Resilience", "Private Sector & Markets", "Investment Readiness & Blended Finance", "SME & Enterprise Support", "Knowledge, Research & Evidence", "Social Inclusion", "Scaling & Replication", "Innovation & Technology"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Tanzania"], "funding_min": 8750000.0, "funding_max": 20000000.0, "timeline_months": 60.0, "annual_funding_need": 1750000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Organizational Capacity Building", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Climate Adaptation & Resilience", "Climate-Smart Agriculture", "Private Sector & Markets", "Infrastructure", "Health & Nutrition", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Clean Energy & Decarbonization", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["Vietnam"], "funding_min": 4000000.0, "funding_max": 6000000.0, "timeline_months": 36.0, "annual_funding_need": 1300000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation", "Equipment / Capital Assets"], "capital_ask_bucket": "$1M–$5M", "local_org": "No", "topics": ["Renewable Energy", "Climate Adaptation & Resilience", "Urban Resilience", "Energy Access & Decarbonization", "Infrastructure", "Investment Readiness & Blended Finance", "Knowledge, Research & Evidence", "Scaling & Replication", "Innovation & Technology", "Pilot & Demonstration Projects"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Regional (more than one country)", "countries": ["Ghana", "Cote D'Ivoire"], "funding_min": 600000.0, "funding_max": 800000.0, "timeline_months": 18.0, "annual_funding_need": 600000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$500k–$1M", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Women's Empowerment", "Youth Engagement", "Smallholder & Agriculture", "Carbon & Climate Finance", "Policy & Governance", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Land Tenure & Rights", "Investment Readiness & Blended Finance", "Data & Decision Support", "Rural Development", "Knowledge, Research & Evidence", "Partnerships & Collaboration"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Water Security", "Urban Systems & Resilient Cities", "Enabling Systems, Finance & Governance"], "geography_type": "Global", "countries": ["Kenya"], "funding_min": 3100000.0, "funding_max": 3100000.0, "timeline_months": 36.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Monitoring, Evaluation, and Learning (MEL)", "Organizational Capacity Building"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Water & Watershed", "Policy & Governance", "Monitoring, Evaluation & Learning", "Climate Adaptation & Resilience", "Urban Resilience", "Ecosystem Services", "Rural Development", "Partnerships & Collaboration", "Innovation & Technology"]}, {"umbrella_sectors": ["Climate Adaptation & Resilience", "Nature, Biodiversity, and Conservation Crime", "Enabling Systems, Finance & Governance"], "geography_type": "Bilateral", "countries": ["India"], "funding_min": 3000000.0, "funding_max": 9000000.0, "timeline_months": 36.0, "annual_funding_need": 1000000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Direct Project Implementation", "Technical Assistance / Advisory Support", "Organizational Capacity Building"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Indigenous-Led", "Women's Empowerment", "Smallholder & Agriculture", "Water & Watershed", "Carbon & Climate Finance", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Climate Adaptation & Resilience", "Private Sector & Markets", "Peacebuilding", "Ecosystem Services", "Partnerships & Collaboration", "Social Inclusion"]}, {"umbrella_sectors": ["Pollution, Waste & Circular Economy", "Enabling Systems, Finance & Governance"], "geography_type": "Global, Regional (more than one country)", "countries": ["Philippines", "Indonesia"], "funding_min": 900000.0, "funding_max": 900000.0, "timeline_months": 24.0, "annual_funding_need": 450000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Technical Assistance / Advisory Support", "Direct Project Implementation"], "capital_ask_bucket": "$100k–$500k", "local_org": "Yes", "topics": ["Women's Empowerment", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Circular Economy & Waste", "Urban Resilience", "Private Sector & Markets", "Health & Nutrition", "Methane & Emissions", "Investment Readiness & Blended Finance", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems", "Climate Adaptation & Resilience"], "geography_type": "Regional (more than one country)", "countries": ["The Gambia", "Guinea-Bissau", "Guinea", "Sierra Leone", "Liberia", "Ghana", "Togo", "Benin", "Nigeria", "Senegal"], "funding_min": 500000.0, "funding_max": 1200000.0, "timeline_months": 36.0, "annual_funding_need": 512190.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Organizational Capacity Building", "Technical Assistance / Advisory Support", "Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$500k–$1M", "local_org": "Yes", "topics": ["Biodiversity & Wildlife", "Women's Empowerment", "Livelihoods & Economic Empowerment", "Capacity Building & Training", "Marine & Coastal", "Infrastructure", "Investment Readiness & Blended Finance", "Food Security", "Data & Decision Support", "Philanthropic & Blended Capital", "Knowledge, Research & Evidence", "Partnerships & Collaboration", "Scaling & Replication"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime"], "geography_type": "Bilateral", "countries": ["Zambia"], "funding_min": 30000.0, "funding_max": 65000.0, "timeline_months": 12.0, "annual_funding_need": 30000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "≤ $100k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Deforestation & Land Use", "Women's Empowerment", "Carbon & Climate Finance", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Land Tenure & Rights", "Investment Readiness & Blended Finance", "Data & Decision Support", "Knowledge, Research & Evidence"]}, {"umbrella_sectors": ["Nature, Biodiversity, and Conservation Crime", "Sustainable Agriculture & Food Systems"], "geography_type": "Bilateral", "countries": ["Zambia"], "funding_min": 450000.0, "funding_max": 900000.0, "timeline_months": 18.0, "annual_funding_need": 450000.0, "funding_instrument": "Grant – Project-Specific", "use_of_funds": ["Research / Data / Science", "Monitoring, Evaluation, and Learning (MEL)"], "capital_ask_bucket": "$100k–$500k", "local_org": "No", "topics": ["Forest & Landscape Restoration", "Biodiversity & Wildlife", "Deforestation & Land Use", "Women's Empowerment", "Smallholder & Agriculture", "Water & Watershed", "Policy & Governance", "Community-Based Conservation", "Livelihoods & Economic Empowerment", "Monitoring, Evaluation & Learning", "Marine & Coastal", "Land Tenure & Rights", "Health & Nutrition", "Anti-Poaching & Conservation Crime", "Data & Decision Support", "Knowledge, Research & Evidence", "Social Inclusion", "Scaling & Replication", "Poverty Reduction"]}];
+const MIN_DISCLOSE = 3; // suppress detailed breakdowns when fewer than this many projects match, to avoid identifying a single project by elimination
+
+const SECTOR_COLORS = {
+  "Clean Energy & Decarbonization": "var(--s-energy)",
+  "Climate Adaptation & Resilience": "var(--s-adapt)",
+  "Enabling Systems, Finance & Governance": "var(--s-enable)",
+  "Nature, Biodiversity, and Conservation Crime": "var(--s-nature)",
+  "Pollution, Waste & Circular Economy": "var(--s-pollution)",
+  "Sustainable Agriculture & Food Systems": "var(--s-agri)",
+  "Urban Systems & Resilient Cities": "var(--s-urban)",
+  "Water Security": "var(--s-water)"
+};
+const SECTOR_ORDER = Object.keys(SECTOR_COLORS);
+const BUCKET_ORDER = ["\u2264 $100k","$100k\u2013$500k","$500k\u2013$1M","$1M\u2013$5M","$5M\u2013$10M","> $10M","Unspecified"];
+const GEO_ORDER = ["Bilateral","Regional (more than one country)","Global"];
+const GEO_LABELS = {"Bilateral":"Single country","Regional (more than one country)":"Multi-country","Global":"Global"};
+
+// Curated theme keywords, derived offline from project descriptions.
+// The descriptions themselves are never sent to this page -- only these
+// pre-approved topic labels and search synonyms are shipped client-side.
+const TAG_KEYWORDS = {"Forest & Landscape Restoration": ["forest", "reforestation", "restoration", "landscape", "amazon"], "Biodiversity & Wildlife": ["biodiversity", "wildlife", "species", "habitat"], "Deforestation & Land Use": ["deforestation", "land use"], "Indigenous-Led": ["indigenous"], "Women's Empowerment": ["women", "gender"], "Youth Engagement": ["youth"], "Smallholder & Agriculture": ["smallholder", "agriculture", "agroforestry", "farmer", "farmers", "crop"], "Water & Watershed": ["water", "watershed", "river", "basin"], "Renewable Energy": ["renewable energy", "solar", "wind", "microgrid", "off-grid", "clean energy"], "Carbon & Climate Finance": ["carbon", "carbon credit", "carbon market", "climate finance", "mitigation"], "Policy & Governance": ["policy", "policies", "governance", "regulatory", "legislation", "legal", "accountability", "transparency"], "Community-Based Conservation": ["community-based", "community-led", "grassroots", "civil society"], "Livelihoods & Economic Empowerment": ["livelihoods", "economic empowerment", "income", "household", "households"], "Capacity Building & Training": ["capacity building", "training", "technical assistance", "institutional"], "Monitoring, Evaluation & Learning": ["monitoring", "evaluation", "mel", "m&e"], "Protected Areas": ["protected area", "national park", "marine protected area"], "Circular Economy & Waste": ["circular economy", "waste", "recycling", "plastic", "pollution"], "Climate Adaptation & Resilience": ["adaptation", "resilience", "drought", "flood"], "Urban Resilience": ["urban", "cities", "city"], "Marine & Coastal": ["marine", "coastal", "ocean", "fisheries", "mangrove"], "Land Tenure & Rights": ["land tenure", "land rights", "tenure security"], "Climate-Smart Agriculture": ["climate-smart agriculture", "regenerative agriculture"], "Energy Access & Decarbonization": ["decarbonization", "energy access", "energy efficiency", "deployment"], "Private Sector & Markets": ["private sector", "market linkages", "supply chain", "value chain"], "Infrastructure": ["infrastructure"], "Health & Nutrition": ["health", "nutrition", "safety"], "Disaster Risk Reduction": ["disaster", "risk reduction"], "Methane & Emissions": ["methane", "emissions", "greenhouse gas"], "Anti-Poaching & Conservation Crime": ["poaching", "wildlife crime", "trafficking", "illegal logging", "illegal fishing"], "Peacebuilding": ["peacebuilding", "conflict"], "Investment Readiness & Blended Finance": ["blended finance", "de-risking", "bankability", "investment-ready", "investment", "financing", "financial institutions"], "Ecosystem Services": ["ecosystem services", "payment for ecosystem services"], "Food Security": ["food security", "food systems"], "SME & Enterprise Support": ["sme", "small business", "enterprise", "enterprises"], "Data & Decision Support": ["decision-support", "gis", "remote sensing", "data", "analysis"], "Green Jobs & Employment": ["green jobs", "employment"], "Displacement & Migration": ["displacement", "migration", "refugee"], "Extreme Heat & Cooling": ["heat", "heatwave", "cooling"], "Buildings & Green Construction": ["building design", "net zero building", "green building", "building code", "building materials", "building envelope", "building sector", "building retrofit", "building efficiency", "residential building", "commercial building", "building stock", "buildings"], "Transport & Mobility": ["transport", "transportation", "mobility", "transit"], "Rural Development": ["rural"], "Philanthropic & Blended Capital": ["philanthropic", "blended capital"], "Knowledge, Research & Evidence": ["research", "evidence", "knowledge", "study"], "Partnerships & Collaboration": ["partnership", "partnerships", "collaboration", "network", "networks"], "Social Inclusion": ["inclusive", "inclusion", "marginalized"], "Scaling & Replication": ["scale-up", "scaling", "replication", "expansion"], "Innovation & Technology": ["innovation", "technology", "digital"], "Pilot & Demonstration Projects": ["pilot", "demonstration", "proof of concept"], "Poverty Reduction": ["poverty"]};
+const TOPIC_ORDER = Object.keys(TAG_KEYWORDS);
+
+const state = {
+  search: "",
+  topics: new Set(),
+  sectors: new Set(),
+  geo: new Set(),
+  buckets: new Set(),
+  instruments: new Set(),
+  localOnly: false
+};
+
+function esc(s){
+  const d = document.createElement('div');
+  d.textContent = s == null ? "" : String(s);
+  return d.innerHTML;
+}
+
+function fmtMoney(n){
+  if(n == null) return "\u2014";
+  if(n >= 1000000){
+    const v = n/1000000;
+    return "$" + (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + "M";
+  }
+  if(n >= 1000){
+    const v = n/1000;
+    return "$" + (v % 1 === 0 ? v.toFixed(0) : v.toFixed(1)) + "K";
+  }
+  return "$" + n;
+}
+
+function toggleSetValue(set, v){ if(set.has(v)) set.delete(v); else set.add(v); }
+
+function countBy(list, getList){
+  const counts = {};
+  list.forEach(p => {
+    const vals = getList(p);
+    const seen = new Set(vals);
+    seen.forEach(v => { counts[v] = (counts[v]||0) + 1; });
+  });
+  return counts;
+}
+
+/* ---------- legend (global, unfiltered counts) ---------- */
+function initLegend(){
+  const topicCounts = countBy(DATA, p => p.topics);
+  const sortedTopics = TOPIC_ORDER.filter(t => topicCounts[t]).sort((a,b) => topicCounts[b]-topicCounts[a]);
+  const topicList = document.getElementById('topicList');
+  const TOPIC_PREVIEW = 10;
+  function renderTopicChips(showAll){
+    topicList.innerHTML = '';
+    const shown = showAll ? sortedTopics : sortedTopics.slice(0, TOPIC_PREVIEW);
+    shown.forEach(t => {
+      const chip = document.createElement('button');
+      chip.className = 'chip'; chip.type = 'button';
+      if(state.topics.has(t)) chip.classList.add('active');
+      chip.textContent = `${t} (${topicCounts[t]})`;
+      chip.addEventListener('click', () => { toggleSetValue(state.topics, t); chip.classList.toggle('active'); render(); });
+      topicList.appendChild(chip);
+    });
+    if(sortedTopics.length > TOPIC_PREVIEW){
+      const more = document.createElement('button');
+      more.className = 'chip more-chip'; more.type = 'button';
+      more.textContent = showAll ? 'Show fewer \u2212' : `+${sortedTopics.length - TOPIC_PREVIEW} more`;
+      more.addEventListener('click', () => renderTopicChips(!showAll));
+      topicList.appendChild(more);
+    }
+  }
+  renderTopicChips(false);
+
+  const sectorCounts = countBy(DATA, p => p.umbrella_sectors);
+  const sectorList = document.getElementById('sectorList');
+  SECTOR_ORDER.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'swatch';
+    btn.type = 'button';
+    btn.innerHTML = `<span class="dot" style="background:${SECTOR_COLORS[s]}"></span><span class="name">${esc(s)}</span><span class="count">${sectorCounts[s]||0}</span>`;
+    btn.addEventListener('click', () => { toggleSetValue(state.sectors, s); btn.classList.toggle('active'); render(); });
+    sectorList.appendChild(btn);
+  });
+
+  const geoCounts = countBy(DATA, p => GEO_ORDER.filter(g => (p.geography_type||"").includes(g)));
+  const geoList = document.getElementById('geoList');
+  GEO_ORDER.forEach(g => {
+    const chip = document.createElement('button');
+    chip.className = 'chip'; chip.type = 'button';
+    chip.textContent = `${GEO_LABELS[g]} (${geoCounts[g]||0})`;
+    chip.addEventListener('click', () => { toggleSetValue(state.geo, g); chip.classList.toggle('active'); render(); });
+    geoList.appendChild(chip);
+  });
+
+  const bucketCounts = countBy(DATA, p => [p.capital_ask_bucket]);
+  const bucketList = document.getElementById('bucketList');
+  BUCKET_ORDER.forEach(b => {
+    if(!bucketCounts[b]) return;
+    const chip = document.createElement('button');
+    chip.className = 'chip'; chip.type = 'button';
+    chip.textContent = `${b} (${bucketCounts[b]})`;
+    chip.addEventListener('click', () => { toggleSetValue(state.buckets, b); chip.classList.toggle('active'); render(); });
+    bucketList.appendChild(chip);
+  });
+
+  const instrumentCounts = countBy(DATA, p => [p.funding_instrument]);
+  const instrumentList = document.getElementById('instrumentList');
+  Object.keys(instrumentCounts).sort().forEach(i => {
+    const chip = document.createElement('button');
+    chip.className = 'chip'; chip.type = 'button';
+    chip.textContent = `${i} (${instrumentCounts[i]})`;
+    chip.addEventListener('click', () => { toggleSetValue(state.instruments, i); chip.classList.toggle('active'); render(); });
+    instrumentList.appendChild(chip);
+  });
+
+  document.getElementById('totalCount').textContent = DATA.length;
+}
+
+/* ---------- filtering ---------- */
+function projectMatchesSearchTerm(p, term){
+  const t = term.toLowerCase();
+  const directHay = (p.countries.join(' ') + ' ' + p.umbrella_sectors.join(' ') + ' ' + p.funding_instrument + ' ' + p.capital_ask_bucket + ' ' + p.use_of_funds.join(' ')).toLowerCase();
+  if(directHay.includes(t)) return true;
+  // expand against this project's own topic keyword synonyms
+  for(const topic of p.topics){
+    const keywords = TAG_KEYWORDS[topic] || [];
+    if(topic.toLowerCase().includes(t)) return true;
+    if(keywords.some(k => { const kl = k.toLowerCase(); return kl.includes(t) || t.includes(kl); })) return true;
+  }
+  return false;
+}
+
+function matches(p){
+  if(state.search && !projectMatchesSearchTerm(p, state.search)) return false;
+  if(state.topics.size && !p.topics.some(t => state.topics.has(t))) return false;
+  if(state.sectors.size && !p.umbrella_sectors.some(s => state.sectors.has(s))) return false;
+  if(state.geo.size && !GEO_ORDER.some(g => state.geo.has(g) && (p.geography_type||"").includes(g))) return false;
+  if(state.buckets.size && !state.buckets.has(p.capital_ask_bucket)) return false;
+  if(state.instruments.size && !state.instruments.has(p.funding_instrument)) return false;
+  if(state.localOnly && p.local_org !== 'Yes') return false;
+  return true;
+}
+
+/* ---------- rendering helpers ---------- */
+function barRows(counts, order, colorFn, labelFn){
+  const total = Object.values(counts).reduce((a,b)=>a+b,0) || 1;
+  const keys = order ? order.filter(k => counts[k]) : Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+  return keys.map(k => {
+    const c = counts[k];
+    const pct = Math.round((c/total)*100);
+    const label = labelFn ? labelFn(k) : k;
+    return `<div class="bar-row">
+      <div class="label" title="${esc(label)}">${esc(label)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${colorFn ? colorFn(k) : 'var(--clay)'}"></div></div>
+      <div class="bar-count">${c}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderResults(){
+  const filtered = DATA.filter(matches);
+  const area = document.getElementById('resultsArea');
+  const activeCount = state.topics.size + state.sectors.size + state.geo.size + state.buckets.size + state.instruments.size + (state.localOnly?1:0) + (state.search?1:0);
+  document.getElementById('activeFilterSummary').textContent = activeCount ? `${activeCount} filter${activeCount>1?'s':''} active` : '';
+
+  if(filtered.length === 0){
+    area.innerHTML = `<div class="empty-state"><span class="big">No projects match yet</span>Try widening your filters or clearing the search.</div>`;
+    return;
+  }
+
+  if(filtered.length < MIN_DISCLOSE){
+    area.innerHTML = `<div class="suppressed">
+      <div class="icon">&#9670;</div>
+      <h2>Fewer than ${MIN_DISCLOSE} matching projects</h2>
+      <p>To keep individual projects confidential, we don't display breakdowns for very small result sets. Try broadening your filters, or get in touch and we'll walk you through opportunities in this space directly.</p>
+    </div>` + ctaHTML();
+    return;
+  }
+
+  // aggregate stats
+  const withAnnual = filtered.filter(p => p.annual_funding_need != null);
+  const sumAnnual = withAnnual.reduce((a,p) => a + p.annual_funding_need, 0);
+  const missingAnnual = filtered.length - withAnnual.length;
+  const countries = new Set();
+  filtered.forEach(p => p.countries.forEach(c => { if(c !== 'Global') countries.add(c); }));
+  const localCount = filtered.filter(p => p.local_org === 'Yes').length;
+  const intlCount = filtered.length - localCount;
+  const avgTimeline = Math.round(filtered.reduce((a,p)=>a+(p.timeline_months||0),0)/filtered.length);
+
+  const sectorCounts = countBy(filtered, p => p.umbrella_sectors);
+  const bucketCounts = countBy(filtered, p => [p.capital_ask_bucket]);
+  const instrumentCounts = countBy(filtered, p => [p.funding_instrument]);
+  const useCounts = countBy(filtered, p => p.use_of_funds);
+  const geoCounts = countBy(filtered, p => GEO_ORDER.filter(g => (p.geography_type||"").includes(g)));
+  const topicCounts = countBy(filtered, p => p.topics);
+  const topTopics = Object.keys(topicCounts).sort((a,b) => topicCounts[b]-topicCounts[a]).slice(0,8);
+
+  const localPct = Math.round((localCount/filtered.length)*100);
+  const annualFootnote = missingAnnual > 0 ? ` <span style="opacity:.65">(${missingAnnual} project${missingAnnual===1?'':'s'} without a reported annual figure excluded)</span>` : '';
+
+  area.innerHTML = `
+    <div class="headline">
+      <div class="count-stamp"><span class="n">${filtered.length}</span><span class="lbl">Projects</span></div>
+      <div class="headline-text">
+        <h2>${filtered.length} project${filtered.length===1?'':'s'} match your filters</h2>
+        <p>Together they're seeking <strong>${fmtMoney(sumAnnual)}</strong> in annual funding across <strong>${countries.size || 1}</strong> ${countries.size === 1 ? 'country/region' : 'countries &amp; regions'}.${annualFootnote}</p>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card"><span class="num">${fmtMoney(sumAnnual)}</span><span class="label">Combined annual funding sought</span></div>
+      <div class="stat-card"><span class="num">${countries.size || '\u2014'}</span><span class="label">Countries &amp; regions touched</span></div>
+      <div class="stat-card"><span class="num">${avgTimeline} mo</span><span class="label">Average implementation timeline</span></div>
+      <div class="stat-card"><span class="num">${localPct}%</span><span class="label">Local-led organizations</span></div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel">
+        <h3>Top themes</h3>
+        ${barRows(topicCounts, topTopics, () => 'var(--gold)')}
+      </div>
+      <div class="panel">
+        <h3>Sector mix</h3>
+        ${barRows(sectorCounts, SECTOR_ORDER, k => SECTOR_COLORS[k])}
+      </div>
+      <div class="panel">
+        <h3>Capital ask size</h3>
+        ${barRows(bucketCounts, BUCKET_ORDER)}
+      </div>
+      <div class="panel">
+        <h3>Funding instrument</h3>
+        ${barRows(instrumentCounts)}
+      </div>
+      <div class="panel">
+        <h3>Use of funds</h3>
+        ${barRows(useCounts)}
+      </div>
+      <div class="panel">
+        <h3>Geographic scope</h3>
+        ${barRows(geoCounts, GEO_ORDER, () => 'var(--teal)', k => GEO_LABELS[k] || k)}
+      </div>
+      <div class="panel">
+        <h3>Where in the world</h3>
+        <div class="tag-cloud">${[...countries].sort().map(c => `<span class="geo-tag">${esc(c)}</span>`).join('') || '<span class="geo-tag">Global</span>'}</div>
+      </div>
+    </div>
+
+    ${ctaHTML()}
+  `;
+}
+
+function ctaHTML(){
+  return `<div class="cta">
+    <div>
+      <h3>Want the full picture?</h3>
+      <p>We share complete project profiles, budgets, and timelines directly with funders who'd like to go deeper.</p>
+    </div>
+    <a class="btn" href="#contact">Get in touch</a>
+  </div>`;
+}
+
+function render(){
+  renderResults();
+}
+
+/* ---------- controls ---------- */
+document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; render(); });
+document.querySelectorAll('.hint-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const term = chip.dataset.term;
+    document.getElementById('searchInput').value = term;
+    state.search = term;
+    render();
+  });
+});
+document.getElementById('localOnly').addEventListener('change', e => { state.localOnly = e.target.checked; render(); });
+document.getElementById('resetFilters').addEventListener('click', () => {
+  state.search=''; state.topics.clear(); state.sectors.clear(); state.geo.clear(); state.buckets.clear(); state.instruments.clear(); state.localOnly=false;
+  document.getElementById('searchInput').value = '';
+  document.getElementById('localOnly').checked = false;
+  document.querySelectorAll('.swatch.active, .chip.active').forEach(el => el.classList.remove('active'));
+  render();
+});
+
+initLegend();
+render();
+</script>
+</body>
+</html>
